@@ -7,7 +7,7 @@ const COMPANY = {
   name: "Weft Technologies",
   person: { first: "Nidhin", last: "Ravi", title: "CEO" },   // shown on the card and saved in the contact
   website: "https://wefttechnologies.com/",
-  email: "Nidhin@wefttechnologies.com",
+  email: "nidhin@wefttechnologies.com",
   phones: [
     // kind: "mobile" (call) | "whatsapp" (opens chat)
     { label: "UAE mobile",   number: "+971 50 560 4388", kind: "mobile" },

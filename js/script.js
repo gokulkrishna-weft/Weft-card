@@ -1,17 +1,18 @@
 /* ==========================================================
-   Weft Technologies - Company Digital Card
+   Weft Technologies - Digital Card
    Edit ONLY the COMPANY object below to change details.
    ========================================================== */
 
 const COMPANY = {
   name: "Weft Technologies",
+  person: { first: "Nidhin", last: "Ravi", title: "CEO" },   // shown on the card and saved in the contact
   website: "https://wefttechnologies.com/",
   email: "Nidhin@wefttechnologies.com",
   phones: [
-    // type: "mobile" | "whatsapp" | "landline"
-    { label: "UAE · Mobile",    number: "+971 50 560 4388", type: "mobile" },
-    { label: "UAE · WhatsApp",  number: "+971 50 229 9250", type: "whatsapp" },
-    { label: "India · Mobile",  number: "+91 98474 32730",  type: "mobile" }
+    // kind: "mobile" (call) | "whatsapp" (opens chat)
+    { label: "UAE mobile",   number: "+971 50 560 4388", kind: "mobile" },
+    { label: "UAE WhatsApp", number: "+971 50 229 9250", kind: "whatsapp" },
+    { label: "India mobile", number: "+91 98474 32730",  kind: "mobile" }
   ],
   note: ""
 };
@@ -35,7 +36,6 @@ const svg = (path) => `<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>
 
 const digits = (n) => n.replace(/\D/g, "");
 
-// Escape text for vCard 3.0 values
 const esc = (s = "") =>
   String(s)
     .replace(/\\/g, "\\\\")
@@ -44,6 +44,8 @@ const esc = (s = "") =>
     .replace(/;/g, "\\;");
 
 const bareDomain = (url) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+const waLink = (n) => `https://wa.me/${digits(n)}`;
+const telLink = (n) => `tel:+${digits(n)}`;
 
 const toast = (message) => {
   const el = document.getElementById("toast");
@@ -56,41 +58,38 @@ const toast = (message) => {
 /* ---------- Rendering ---------- */
 
 function renderIntro() {
-  document.getElementById("company-name").textContent = COMPANY.name;
-  const site = document.getElementById("website-link");
-  site.href = COMPANY.website;
-  site.innerHTML = `${svg(ICONS.globe)} ${bareDomain(COMPANY.website)}`;
-  document.title = `${COMPANY.name} | Digital Card`;
+  document.getElementById("person-name").textContent = `${COMPANY.person.first} ${COMPANY.person.last}`;
+  document.getElementById("person-title").textContent = COMPANY.person.title;
 }
 
-function renderQuickActions() {
-  const call = COMPANY.phones.find((p) => p.type === "mobile");
-  const wa = COMPANY.phones.find((p) => p.type === "whatsapp");
+function renderActions() {
+  const call = COMPANY.phones.find((p) => p.kind === "mobile");
+  const wa = COMPANY.phones.find((p) => p.kind === "whatsapp");
 
   const items = [];
-  if (call) items.push({ href: `tel:+${digits(call.number)}`, label: "Call", icon: ICONS.phone });
-  if (wa) items.push({ href: `https://wa.me/${digits(wa.number)}`, label: "WhatsApp", icon: ICONS.whatsapp, cls: "quick__icon--whatsapp", external: true });
+  if (call) items.push({ href: telLink(call.number), label: "Call", icon: ICONS.phone });
+  if (wa) items.push({ href: waLink(wa.number), label: "WhatsApp", icon: ICONS.whatsapp, green: true, external: true });
   items.push({ href: `mailto:${COMPANY.email}`, label: "Email", icon: ICONS.mail });
   items.push({ href: COMPANY.website, label: "Website", icon: ICONS.globe, external: true });
 
-  document.getElementById("quick-actions").innerHTML = items
+  document.getElementById("actions").innerHTML = items
     .map((i) => `
-      <a class="quick__item" href="${i.href}"${i.external ? ' target="_blank" rel="noopener"' : ""}>
-        <span class="quick__icon ${i.cls || ""}">${svg(i.icon)}</span>
+      <a class="action" href="${i.href}"${i.external ? ' target="_blank" rel="noopener"' : ""}>
+        <span class="action__icon${i.green ? " action__icon--green" : ""}">${svg(i.icon)}</span>
         ${i.label}
       </a>`)
     .join("");
 }
 
-function renderDetails() {
+function renderRows() {
   const rows = COMPANY.phones.map((p) => {
-    const isWa = p.type === "whatsapp";
+    const isWa = p.kind === "whatsapp";
     return {
       label: p.label,
       value: p.number,
-      href: isWa ? `https://wa.me/${digits(p.number)}` : `tel:+${digits(p.number)}`,
+      href: isWa ? waLink(p.number) : telLink(p.number),
       icon: isWa ? ICONS.whatsapp : ICONS.phone,
-      iconCls: isWa ? "details__icon--whatsapp" : "",
+      green: isWa,
       external: isWa,
       copy: p.number
     };
@@ -98,19 +97,17 @@ function renderDetails() {
 
   rows.push({ label: "Email", value: COMPANY.email, href: `mailto:${COMPANY.email}`, icon: ICONS.mail, copy: COMPANY.email });
 
-  document.getElementById("details-list").innerHTML = rows
-    .map((r) => `
-      <li class="details__item">
-        <div class="details__row">
-          <a class="details__link" href="${r.href}"${r.external ? ' target="_blank" rel="noopener"' : ""}>
-            <span class="details__icon ${r.iconCls || ""}">${svg(r.icon)}</span>
-            <span class="details__text">
-              <span class="details__label">${r.label}</span>
-              <span class="details__value">${r.value}</span>
-            </span>
-          </a>
-          <button type="button" class="details__copy" data-copy="${r.copy}" aria-label="Copy ${r.label}">Copy</button>
-        </div>
+  document.getElementById("rows").innerHTML = rows
+    .map((r, i) => `
+      <li class="row" style="--i:${i}">
+        <a class="row__link" href="${r.href}"${r.external ? ' target="_blank" rel="noopener"' : ""}>
+          <span class="chip${r.green ? " chip--green" : ""}">${svg(r.icon)}</span>
+          <span class="row__text">
+            <span class="row__label">${r.label}</span>
+            <span class="row__value">${r.value}</span>
+          </span>
+        </a>
+        <button type="button" class="row__copy" data-copy="${r.copy}" aria-label="Copy ${r.label}">Copy</button>
       </li>`)
     .join("");
 }
@@ -121,14 +118,15 @@ function buildVCard() {
   const lines = [
     "BEGIN:VCARD",
     "VERSION:3.0",
-    `N:;${esc(COMPANY.name)};;;`,
-    `FN:${esc(COMPANY.name)}`,
-    `ORG:${esc(COMPANY.name)}`
+    `N:${esc(COMPANY.person.last)};${esc(COMPANY.person.first)};;;`,
+    `FN:${esc(COMPANY.person.first)} ${esc(COMPANY.person.last)}`,
+    `ORG:${esc(COMPANY.name)}`,
+    `TITLE:${esc(COMPANY.person.title)}`
   ];
 
   COMPANY.phones.forEach((p) => {
     lines.push(`TEL;TYPE=WORK,VOICE:+${digits(p.number)}`);
-    if (p.type === "whatsapp") lines.push(`X-SOCIALPROFILE;TYPE=whatsapp:https://wa.me/${digits(p.number)}`);
+    if (p.kind === "whatsapp") lines.push(`X-SOCIALPROFILE;TYPE=whatsapp:${waLink(p.number)}`);
   });
 
   lines.push(`EMAIL;TYPE=WORK,INTERNET:${esc(COMPANY.email)}`);
@@ -144,7 +142,7 @@ function saveContact() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "Weft-Technologies.vcf";
+  a.download = `${COMPANY.person.first}-${COMPANY.person.last}-Weft-Technologies.vcf`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -193,16 +191,17 @@ async function copyText(text, message = "Copied") {
 /* ---------- Init ---------- */
 
 document.addEventListener("DOMContentLoaded", () => {
-  renderIntro();
-  renderQuickActions();
-  renderDetails();
-
+  document.title = `${COMPANY.name} | Digital Card`;
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  renderIntro();
+  renderActions();
+  renderRows();
+
   document.getElementById("save-contact").addEventListener("click", saveContact);
   document.getElementById("share-card").addEventListener("click", shareCard);
-
-  document.getElementById("details-list").addEventListener("click", (e) => {
-    const btn = e.target.closest(".details__copy");
+  document.getElementById("rows").addEventListener("click", (e) => {
+    const btn = e.target.closest(".row__copy");
     if (btn) copyText(btn.dataset.copy, "Copied to clipboard");
   });
 });

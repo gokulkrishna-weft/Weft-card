@@ -9,58 +9,53 @@
   <meta property="og:description" content="Save our contact in one tap." />
   <meta property="og:type" content="website" />
   <title>Weft Technologies | Digital Card</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b6bff'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='36' text-anchor='middle' fill='white'%3Ew%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f5bff'/%3E%3Ctext x='32' y='46' font-family='Arial' font-weight='800' font-size='40' text-anchor='middle' fill='white'%3Ew%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div class="bg" aria-hidden="true">
-    <span class="bg__orb bg__orb--1"></span>
-    <span class="bg__orb bg__orb--2"></span>
-  </div>
-
   <main class="page">
-    <article class="card" aria-labelledby="company-name">
+    <article class="card" aria-labelledby="person-name">
 
-      <!-- Brand hero -->
+      <!-- Hero -->
       <header class="hero">
-        <div class="hero__weave" aria-hidden="true"></div>
-        <div class="hero__mark">
-          <span class="wordmark">weft</span>
-          <span class="wordmark__sub">Technologies</span>
-        </div>
+        <div class="hero__grid" aria-hidden="true"></div>
+        <h1 class="wordmark" aria-label="weft"><span>weft</span></h1>
+        <p class="hero__sub">Technologies</p>
       </header>
 
-      <!-- Company intro -->
-      <section class="intro">
-        <h1 id="company-name" class="intro__name"></h1>
-        <p class="intro__meta">Digital business card</p>
-        <a id="website-link" class="website" target="_blank" rel="noopener"></a>
+      <!-- Identity -->
+      <section class="identity">
+        <h2 class="identity__name" id="person-name"></h2>
+        <p class="identity__meta" id="person-title"></p>
       </section>
 
-      <!-- Primary action -->
-      <div class="primary">
-        <button type="button" class="btn btn--primary" id="save-contact">
+      <!-- Quick actions -->
+      <nav class="actions" aria-label="Quick actions" id="actions"></nav>
+
+      <!-- Contact list -->
+      <section class="contact" aria-labelledby="contact-heading">
+        <h2 class="contact__heading" id="contact-heading">Get in touch</h2>
+        <ul class="contact__list" id="rows"></ul>
+      </section>
+
+      <!-- Primary action, at the bottom -->
+      <div class="save">
+        <button type="button" class="btn-save" id="save-contact">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
           Save contact
         </button>
       </div>
 
-      <!-- Quick actions -->
-      <nav class="quick" aria-label="Quick actions" id="quick-actions"></nav>
-
-      <!-- Contact details -->
-      <section class="details" aria-labelledby="details-heading">
-        <h2 class="details__heading" id="details-heading">Get in touch</h2>
-        <ul class="details__list" id="details-list"></ul>
-      </section>
-
       <!-- Footer -->
       <footer class="foot">
-        <button type="button" class="btn btn--ghost" id="share-card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" /></svg>
-          Share
+        <button type="button" class="btn-share" id="share-card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6" /><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="19" r="2.6" /><path d="M8.4 13.2l7.2 4.6M15.6 6.2 8.4 10.8" /></svg>
+          Share card
         </button>
-        <p class="foot__copy">&copy; <span id="year"></span> Weft Technologies</p>
+        <span class="foot__copy">&copy; <span id="year"></span> Weft Technologies</span>
       </footer>
 
     </article>

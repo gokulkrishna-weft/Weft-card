@@ -150,25 +150,7 @@ function saveContact() {
   toast("Contact file downloaded");
 }
 
-/* ---------- Share & copy ---------- */
-
-async function shareCard() {
-  const data = {
-    title: `${COMPANY.name} | Digital Card`,
-    text: `${COMPANY.name}: save our contact`,
-    url: window.location.href
-  };
-
-  if (navigator.share) {
-    try {
-      await navigator.share(data);
-      return;
-    } catch (err) {
-      if (err && err.name === "AbortError") return;
-    }
-  }
-  copyText(window.location.href, "Card link copied");
-}
+/* ---------- Copy ---------- */
 
 async function copyText(text, message = "Copied") {
   try {
@@ -199,7 +181,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderRows();
 
   document.getElementById("save-contact").addEventListener("click", saveContact);
-  document.getElementById("share-card").addEventListener("click", shareCard);
   document.getElementById("rows").addEventListener("click", (e) => {
     const btn = e.target.closest(".row__copy");
     if (btn) copyText(btn.dataset.copy, "Copied to clipboard");
